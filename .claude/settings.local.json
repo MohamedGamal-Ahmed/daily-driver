@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cmd //c \"npx create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \\\\\"@/*\\\\\" --yes\")",
+      "Bash(cmd //c \"\\\\\"C:\\\\\\\\Program Files\\\\\\\\nodejs\\\\\\\\npx.cmd\\\\\" create-next-app@latest . --typescript --tailwind --eslint --app --src-dir --import-alias \\\\\"@/*\\\\\" --yes\")",
+      "Bash(powershell.exe:*)"
+    ]
+  }
+}
