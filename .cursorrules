@@ -1,0 +1,19 @@
+# .cursorrules
+
+## Architecture: Feature-Sliced Design
+- `/src/app` → Next.js routes only. NO business logic. Routes only render feature components.
+- `/src/features` → Self-contained feature modules. Features NEVER import from each other.
+- `/src/shared` → Cross-feature code (ui, lib, hooks, constants).
+- `/src/entities` → Domain types and shared schemas.
+
+## Hard Rules (must always follow)
+1. NO business logic in `/src/app` routes.
+2. Features NEVER import from other features - use `/shared` or `/entities`.
+3. Every server action MUST validate input with Zod.
+4. Every form MUST use `react-hook-form` + `zodResolver`.
+5. Use TypeScript path aliases: `@/app`, `@/features`, `@/shared`, `@/entities`.
+6. Use Server Actions, NOT API routes (unless absolutely necessary).
+7. Use Server Components by default, `"use client"` only when needed.
+8. NO `any` types - if you need `any`, stop and ask.
+9. NO `console.log` in committed code.
+10. NO inline styles - use Tailwind classes.
