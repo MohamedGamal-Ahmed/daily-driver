@@ -131,6 +131,7 @@ model DailyPlan {
   morningIntention String?
   eveningReview    String?
   eveningMood      Mood?
+  maxTasks         Int      @default(5)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
 
@@ -144,8 +145,10 @@ model DailyPlanItem {
   id          String  @id @default(cuid())
   dailyPlanId String
   taskId      String
-  order       Int
-  completed   Boolean @default(false)
+  order                  Int
+  completed              Boolean @default(false)
+  carriedOverToNextDay   Boolean @default(false)
+  dismissedFromCarryOver Boolean @default(false)
 
   dailyPlan DailyPlan @relation(fields: [dailyPlanId], references: [id], onDelete: Cascade)
   task      Task      @relation(fields: [taskId], references: [id], onDelete: Cascade)

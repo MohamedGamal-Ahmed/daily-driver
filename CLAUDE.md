@@ -100,12 +100,33 @@ Aesthetic: The Economist magazine meets developer terminal. Dark, warm, editoria
 - Google OAuth login tested end-to-end successfully.
 - Dashboard route protected and rendering correctly.
 - Dedicated database user with proper grants and schema ownership.
+- **Phase 2: Projects + Tasks CRUD** fully implemented:
+  - Zod schemas for Projects and Tasks (`createProjectSchema`, `updateProjectSchema`, `createTaskSchema`, `updateTaskSchema`, `updateTaskStatusSchema`).
+  - All server actions use `safeAction` wrapper (create, update, archive, delete for Projects; create, update, updateStatus, delete for Tasks).
+  - All forms use `react-hook-form` + `zodResolver`.
+  - Dashboard layout with fixed sidebar, Fraunces wordmark, NavLink active tracking.
+  - Projects page with card grid, create/edit dialogs, archive/delete actions.
+  - Project detail page with tasks grouped by status (TODO, IN_PROGRESS, DONE).
+  - Task rows with status cycling checkboxes, edit dialog, delete action.
+  - All shadcn base components (`dialog`, `popover`, `button`, `checkbox`, `textarea`, `label`) restyled to Editorial Terminal tokens.
+  - Global `not-found.tsx` page.
+   - i18n-ready: All Phase 2 user-facing strings extracted to `/src/shared/constants/strings.ts`. Zero hardcoded strings remain in components.
+- **Phase 3: Daily Planner + Reflection UI**:
+  - `/today` page with 60/40 CSS grid layout (Morning Planning left, Reflection right).
+  - Morning Intention input with helper text.
+  - Today's Focus section with visual indent (pl-8) showing hierarchy.
+  - Daily Reflection panel with:
+    - InProgressTask: Shows current IN_PROGRESS task with focus minutes.
+    - CompletedToday: Shows tasks completed today (max 5, + "and X more").
+    - WeekProgress: Animated progress bar for weekly picks completion.
+    - Streak: Consecutive days counter with "personal best" notice at 7+ days.
+  - All reflection strings extracted to `TODAY_STRINGS.reflection` in strings.ts.
+  - Reflection queries in `/src/features/daily-plan/queries/reflection.queries.ts`.
 
 ### 🔄 In Progress
-- Phase 1 Wrap-up (Ready for Phase 2 shift)
+- Phase 2 polish and QA
 
 ### 📋 Planned (in order)
-- **Phase 2:** Projects + Tasks CRUD
 - **Phase 3:** Daily Planner (morning mode)
 - **Phase 4:** Focus Timer (Pomodoro)
 - **Phase 5:** Evening Review
