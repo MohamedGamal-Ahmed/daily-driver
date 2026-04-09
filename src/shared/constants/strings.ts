@@ -34,6 +34,10 @@ export const NAV_STRINGS = {
   projects: "PROJECTS",
   stats: "STATS",
   statsComingSoon: "COMING SOON",
+  tasks: "TASKS",
+  feed: "FEED",
+  review: "REVIEW",
+  journal: "JOURNAL",
 } as const;
 
 export const PROJECTS_STRINGS = {
@@ -129,14 +133,31 @@ export const DASHBOARD_STRINGS = {
     afternoon: "GOOD AFTERNOON",
     evening: "GOOD EVENING",
   },
-  guest: "Guest",
+  subtitle: "Your personal command center — everything you need, one glance.",
+  guest: "Developer",
   comingSoon: "DASHBOARD — COMING SOON",
   backToProjects: "← Back to Projects",
   notFound: {
     title: "404",
     subtitle: "Page not found",
     backLink: "← Back to Dashboard",
-  }
+  },
+  nav: {
+    tasks: "TASKS",
+    feed: "FEED",
+    review: "REVIEW",
+    journal: "JOURNAL",
+    comingSoon: "COMING SOON",
+  },
+  widgets: {
+    currentlyWorkingOn: "Currently Working On",
+    todaysProgress: "Today's Progress",
+    focusSession: "Focus Session",
+    deepWorkScore: "Deep Work Score",
+    dailyHabits: "Daily Habits",
+    githubActivity: "GitHub Activity",
+    techFeed: "Tech Feed",
+  },
 } as const;
 
 export const VALIDATION_STRINGS = {

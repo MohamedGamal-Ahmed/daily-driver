@@ -6,23 +6,47 @@ import { usePathname } from "next/navigation"
 export function NavLink({
   href,
   children,
+  icon,
+  disabled = false,
+  title,
 }: {
   href: string
   children: React.ReactNode
+  icon?: React.ReactNode
+  disabled?: boolean
+  title?: string
 }) {
   const pathname = usePathname()
-  const isActive = pathname === href || pathname.startsWith(href + "/")
+  const isActive = !disabled && (pathname === href || pathname.startsWith(href + "/"))
+
+  const content = (
+    <>
+      {icon}
+      {children}
+    </>
+  )
+
+  if (disabled) {
+    return (
+      <span
+        className="flex items-center gap-1.5 px-2 py-1 text-xs tracking-[0.1em] uppercase text-text-tertiary cursor-not-allowed opacity-50 transition-colors"
+        title={title || "Coming soon"}
+      >
+        {content}
+      </span>
+    )
+  }
 
   return (
     <Link
       href={href}
-      className={`flex items-center px-3 py-2 text-xs tracking-[0.1em] uppercase transition-colors ${
+      className={`flex items-center gap-1.5 px-2 py-1 text-xs tracking-[0.1em] uppercase transition-colors ${
         isActive
-          ? "text-text-primary border-l-2 border-app-accent bg-app-accent/5"
+          ? "text-text-primary font-medium"
           : "text-text-secondary hover:text-text-primary"
       }`}
     >
-      {children}
+      {content}
     </Link>
   )
 }

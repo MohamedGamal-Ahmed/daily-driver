@@ -98,6 +98,7 @@ CREATE TABLE "DailyPlan" (
     "morningIntention" TEXT,
     "eveningReview" TEXT,
     "eveningMood" "Mood",
+    "maxTasks" INTEGER NOT NULL DEFAULT 5,
     "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updatedAt" TIMESTAMP(3) NOT NULL,
 
@@ -111,6 +112,8 @@ CREATE TABLE "DailyPlanItem" (
     "taskId" TEXT NOT NULL,
     "order" INTEGER NOT NULL,
     "completed" BOOLEAN NOT NULL DEFAULT false,
+    "carriedOverToNextDay" BOOLEAN NOT NULL DEFAULT false,
+    "dismissedFromCarryOver" BOOLEAN NOT NULL DEFAULT false,
 
     CONSTRAINT "DailyPlanItem_pkey" PRIMARY KEY ("id")
 );
@@ -129,6 +132,27 @@ CREATE TABLE "FocusSession" (
     CONSTRAINT "FocusSession_pkey" PRIMARY KEY ("id")
 );
 
+-- CreateTable
+CREATE TABLE "Habit" (
+    "id" TEXT NOT NULL,
+    "userId" TEXT NOT NULL,
+    "name" TEXT NOT NULL,
+    "icon" TEXT NOT NULL DEFAULT '*',
+    "order" INTEGER NOT NULL DEFAULT 0,
+    "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
+
+    CONSTRAINT "Habit_pkey" PRIMARY KEY ("id")
+);
+
+-- CreateTable
+CREATE TABLE "HabitCompletion" (
+    "id" TEXT NOT NULL,
+    "habitId" TEXT NOT NULL,
+    "date" DATE NOT NULL,
+
+    CONSTRAINT "HabitCompletion_pkey" PRIMARY KEY ("id")
+);
+
 -- CreateIndex
 CREATE UNIQUE INDEX "User_email_key" ON "User"("email");
 
@@ -143,6 +167,9 @@ CREATE UNIQUE INDEX "VerificationToken_identifier_token_key" ON "VerificationTok
 
 -- CreateIndex
 CREATE UNIQUE INDEX "DailyPlan_userId_date_key" ON "DailyPlan"("userId", "date");
+
+-- CreateIndex
+CREATE UNIQUE INDEX "HabitCompletion_habitId_date_key" ON "HabitCompletion"("habitId", "date");
 
 -- AddForeignKey
 ALTER TABLE "Account" ADD CONSTRAINT "Account_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
@@ -173,3 +200,9 @@ ALTER TABLE "FocusSession" ADD CONSTRAINT "FocusSession_taskId_fkey" FOREIGN KEY
 
 -- AddForeignKey
 ALTER TABLE "FocusSession" ADD CONSTRAINT "FocusSession_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "Habit" ADD CONSTRAINT "Habit_userId_fkey" FOREIGN KEY ("userId") REFERENCES "User"("id") ON DELETE CASCADE ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE "HabitCompletion" ADD CONSTRAINT "HabitCompletion_habitId_fkey" FOREIGN KEY ("habitId") REFERENCES "Habit"("id") ON DELETE CASCADE ON UPDATE CASCADE;

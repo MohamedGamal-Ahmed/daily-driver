@@ -50,6 +50,7 @@ model User {
   tasks         Task[]
   dailyPlans    DailyPlan[]
   focusSessions FocusSession[]
+  habits        Habit[]
 }
 
 model Account {
@@ -166,4 +167,25 @@ model FocusSession {
 
   task Task @relation(fields: [taskId], references: [id], onDelete: Cascade)
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Habit {
+  id        String           @id @default(cuid())
+  userId    String
+  name      String
+  icon      String           @default("✦")
+  order     Int              @default(0)
+  createdAt DateTime         @default(now())
+
+  user        User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  completions HabitCompletion[]
+}
+
+model HabitCompletion {
+  id       String   @id @default(cuid())
+  habitId  String
+  date     DateTime @db.Date
+  habit    Habit    @relation(fields: [habitId], references: [id], onDelete: Cascade)
+
+  @@unique([habitId, date])
 }
